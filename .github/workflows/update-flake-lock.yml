@@ -1,6 +1,6 @@
 name: update-flake-lock
 on:
-  workflow_dispatch: # allows manual triggering
+  workflow_dispatch: null # allows manual triggering
   schedule:
     - cron: '0 0 * * 1,4' # Run twice a week
 permissions:
@@ -8,7 +8,7 @@ permissions:
   contents: write
 jobs:
   lockfile:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
